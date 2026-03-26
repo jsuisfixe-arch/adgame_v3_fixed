@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Fonts ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background:        var(--background);
+  --color-foreground:        var(--foreground);
+  --color-card:              var(--card);
+  --color-card-foreground:   var(--card-foreground);
+  --color-popover:           var(--popover);
+  --color-popover-foreground:var(--popover-foreground);
+  --color-primary:           var(--primary);
+  --color-primary-foreground:var(--primary-foreground);
+  --color-secondary:         var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:             var(--muted);
+  --color-muted-foreground:  var(--muted-foreground);
+  --color-accent:            var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive:       var(--destructive);
+  --color-destructive-foreground:var(--destructive-foreground);
+  --color-border:            var(--border);
+  --color-input:             var(--input);
+  --color-ring:              var(--ring);
+  --color-chart-1:           var(--chart-1);
+  --color-chart-2:           var(--chart-2);
+  --color-chart-3:           var(--chart-3);
+  --color-chart-4:           var(--chart-4);
+  --color-chart-5:           var(--chart-5);
+  --color-sidebar:           var(--sidebar);
+  --color-sidebar-foreground:var(--sidebar-foreground);
+  --color-sidebar-primary:   var(--sidebar-primary);
+  --color-sidebar-primary-foreground:var(--sidebar-primary-foreground);
+  --color-sidebar-accent:    var(--sidebar-accent);
+  --color-sidebar-accent-foreground:var(--sidebar-accent-foreground);
+  --color-sidebar-border:    var(--sidebar-border);
+  --color-sidebar-ring:      var(--sidebar-ring);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ADGAME — TIKTOK ENERGY THEME
+   Palette: #FF2D6B (TikTok pink) · #00F5FF (cyan) · #8B5CF6 (violet)
+            #FFE033 (yellow/gold) · #0a0a0f (near-black bg)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand tokens ── */
+  --ag-pink:   #FF2D6B;
+  --ag-cyan:   #00F5FF;
+  --ag-violet: #8B5CF6;
+  --ag-yellow: #FFE033;
+  --ag-dark:   #0a0a0f;
+
+  --radius: 1rem;
+
+  /* Light mode (fallback — app defaults to dark) */
+  --background:   #f5f5fa;
+  --foreground:   #0a0a0f;
+  --card:         #ffffff;
+  --card-foreground: #0a0a0f;
+  --popover:      #ffffff;
+  --popover-foreground: #0a0a0f;
+  --primary:      #FF2D6B;
+  --primary-foreground: #ffffff;
+  --secondary:    #f0f0f7;
+  --secondary-foreground: #1a1a2e;
+  --muted:        #ebebf5;
+  --muted-foreground: #72728a;
+  --accent:       #8B5CF6;
+  --accent-foreground: #ffffff;
+  --destructive:  #ef4444;
+  --destructive-foreground: #fff;
+  --border:       rgba(0,0,0,.09);
+  --input:        rgba(0,0,0,.07);
+  --ring:         #FF2D6B;
+  --chart-1: #FF2D6B; --chart-2: #8B5CF6;
+  --chart-3: #00F5FF; --chart-4: #FFE033; --chart-5: #22d3ee;
+  --sidebar:      #ffffff;
+  --sidebar-foreground: #0a0a0f;
+  --sidebar-accent: #f0f0f7;
+  --sidebar-accent-foreground: #0a0a0f;
+  --sidebar-border: rgba(0,0,0,.07);
+  --sidebar-ring: #FF2D6B;
+  --sidebar-primary: #FF2D6B;
+  --sidebar-primary-foreground: #fff;
+}
+
+/* ── Dark mode — the real TikTok vibe ─────────────────────────── */
+.dark {
+  --background:   #0a0a0f;
+  --foreground:   #f0f0f8;
+  --card:         #111118;
+  --card-foreground: #f0f0f8;
+  --popover:      #17171f;
+  --popover-foreground: #f0f0f8;
+  --primary:      #FF2D6B;
+  --primary-foreground: #ffffff;
+  --secondary:    #1c1c28;
+  --secondary-foreground: #c8c8e0;
+  --muted:        #17171f;
+  --muted-foreground: #68688a;
+  --accent:       #8B5CF6;
+  --accent-foreground: #ffffff;
+  --destructive:  #ff4d4f;
+  --destructive-foreground: #fff;
+  --border:       rgba(255,255,255,.06);
+  --input:        rgba(255,255,255,.05);
+  --ring:         #FF2D6B;
+  --chart-1: #FF2D6B; --chart-2: #8B5CF6;
+  --chart-3: #00F5FF; --chart-4: #FFE033; --chart-5: #22d3ee;
+  --sidebar:      #0c0c14;
+  --sidebar-foreground: #f0f0f8;
+  --sidebar-accent: #1c1c28;
+  --sidebar-accent-foreground: #f0f0f8;
+  --sidebar-border: rgba(255,255,255,.04);
+  --sidebar-ring: #FF2D6B;
+  --sidebar-primary: #FF2D6B;
+  --sidebar-primary-foreground: #fff;
+}
+
+/* ─── Base layer ─────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Force dark — AdGame is a dark-first entertainment app */
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0a0f;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href], select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ─── AdGame utility classes ────────────────────────────────── */
+@layer components {
+
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px)  { .container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+  @media (min-width: 1024px) { .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; } }
+
+  /* ── Glow effects ─────────────────────────────────────────── */
+  .glow-pink {
+    box-shadow:
+      0 0 16px -2px rgba(255,45,107,.55),
+      0 0 40px -10px rgba(255,45,107,.25);
+  }
+  .glow-violet {
+    box-shadow:
+      0 0 16px -2px rgba(139,92,246,.5),
+      0 0 40px -10px rgba(139,92,246,.2);
+  }
+  .glow-cyan {
+    box-shadow:
+      0 0 16px -2px rgba(0,245,255,.4),
+      0 0 40px -10px rgba(0,245,255,.15);
+  }
+  .glow-yellow {
+    box-shadow:
+      0 0 16px -2px rgba(255,224,51,.4),
+      0 0 40px -10px rgba(255,224,51,.15);
+  }
+  .text-glow-pink {
+    text-shadow: 0 0 14px rgba(255,45,107,.65);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 14px rgba(0,245,255,.5);
+  }
+
+  /* ── Gradient text ────────────────────────────────────────── */
+  .grad-pink-violet {
+    background: linear-gradient(135deg, #FF2D6B 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grad-cyan-violet {
+    background: linear-gradient(135deg, #00F5FF 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grad-pink-yellow {
+    background: linear-gradient(135deg, #FF2D6B 0%, #FFE033 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Gradient backgrounds ─────────────────────────────────── */
+  .bg-grad-pink-violet {
+    background: linear-gradient(135deg, #FF2D6B 0%, #8B5CF6 100%);
+  }
+  .bg-grad-dark-pink {
+    background: linear-gradient(135deg,
+      rgba(255,45,107,.18) 0%,
+      rgba(139,92,246,.12) 100%);
+  }
+  .bg-grad-dark-cyan {
+    background: linear-gradient(135deg,
+      rgba(0,245,255,.12) 0%,
+      rgba(139,92,246,.12) 100%);
+  }
+
+  /* ── Glassmorphism ────────────────────────────────────────── */
+  .glass {
+    background: rgba(255,255,255,.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.07);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .glass-pink {
+    background: rgba(255,45,107,.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,45,107,.2);
+  }
+
+  /* ── CTA Buttons ──────────────────────────────────────────── */
+  .btn-grad {
+    background: linear-gradient(135deg, #FF2D6B 0%, #c2185b 100%);
+    color: #fff;
+    border: none;
+    transition: opacity .15s, transform .1s, box-shadow .15s;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+  .btn-grad:hover {
+    opacity: .92;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -4px rgba(255,45,107,.5);
+  }
+  .btn-grad:active { transform: scale(.97); opacity: 1; }
+
+  .btn-grad-full {
+    background: linear-gradient(135deg, #FF2D6B 0%, #8B5CF6 100%);
+    color: #fff;
+    border: none;
+    transition: opacity .15s, transform .1s, box-shadow .15s;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+  .btn-grad-full:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -6px rgba(255,45,107,.45);
+  }
+  .btn-grad-full:active { transform: scale(.97); }
+
+  /* ── Card hover lift ──────────────────────────────────────── */
+  .card-hover {
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px -8px rgba(255,45,107,.22);
+  }
+
+  /* ── Neon border ──────────────────────────────────────────── */
+  .border-neon-pink {
+    border: 1px solid rgba(255,45,107,.35);
+    box-shadow: inset 0 0 8px rgba(255,45,107,.06);
+  }
+  .border-neon-cyan {
+    border: 1px solid rgba(0,245,255,.3);
+    box-shadow: inset 0 0 8px rgba(0,245,255,.05);
+  }
+
+  /* ── Badge pill ───────────────────────────────────────────── */
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: rgba(255,45,107,.15);
+    border: 1px solid rgba(255,45,107,.3);
+    color: #FF2D6B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .badge-live::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #FF2D6B;
+    box-shadow: 0 0 6px #FF2D6B;
+    animation: pulseDot 1.4s ease-in-out infinite;
+  }
+
+  /* ── Custom scrollbar ─────────────────────────────────────── */
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,45,107,.3); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,45,107,.55); }
+
+  /* ── Animations ───────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulsePink {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,45,107,0); }
+    50%      { box-shadow: 0 0 0 7px rgba(255,45,107,.12); }
+  }
+  @keyframes pulseDot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .5; transform: scale(.7); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0)   scale(1);   opacity: 1; }
+    100% { transform: translateY(-40px) scale(0); opacity: 0; }
+  }
+
+  .animate-fade-up   { animation: fadeUp  .38s cubic-bezier(.34,1.56,.64,1) both; }
+  .animate-fade-in   { animation: fadeIn  .3s ease both; }
+  .animate-scale-in  { animation: scaleIn .28s cubic-bezier(.34,1.56,.64,1) both; }
+  .animate-pulse-pink{ animation: pulsePink 2.2s ease-in-out infinite; }
+
+  .delay-1 { animation-delay: .06s; }
+  .delay-2 { animation-delay: .12s; }
+  .delay-3 { animation-delay: .18s; }
+  .delay-4 { animation-delay: .24s; }
+  .delay-5 { animation-delay: .30s; }
+
+  /* ── Skeleton shimmer ─────────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(90deg,
+      rgba(255,255,255,.04) 25%,
+      rgba(255,255,255,.09) 50%,
+      rgba(255,255,255,.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: var(--radius);
+  }
+
+  /* ── Confetti float ───────────────────────────────────────── */
+  .confetti-particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp .9s ease-out forwards;
+  }
+}
+
+/* ── Leaflet map z-index fixes ───────────────────────────────── */
+.leaflet-container {
+  z-index: 0;
+  background: #1a1a2e;
+}
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 1 !important;
+}
+.leaflet-tile-pane { z-index: 2 !important; }
+.leaflet-overlay-pane { z-index: 3 !important; }
+.leaflet-marker-pane { z-index: 4 !important; }
+.leaflet-popup-pane { z-index: 5 !important; }
+.leaflet-control { z-index: 6 !important; }
